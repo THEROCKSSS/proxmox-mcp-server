@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "proxmox": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "PROXMOX_HOST",
+        "-e",
+        "PROXMOX_USER",
+        "-e",
+        "PROXMOX_TOKEN_NAME",
+        "-e",
+        "PROXMOX_TOKEN_VALUE",
+        "-e",
+        "PROXMOX_PORT",
+        "-e",
+        "PROXMOX_VERIFY_SSL",
+        "-e",
+        "PROXMOX_READ_ONLY",
+        "-e",
+        "PROXMOX_NO_DESTRUCTIVE",
+        "-e",
+        "PROXMOX_PROTECTED_VMIDS",
+        "-e",
+        "PROXMOX_TOOLSETS",
+        "-e",
+        "PROXMOX_WAIT_TIMEOUT",
+        "ghcr.io/ry-ops/proxmox-mcp-server:2.18.1"
+      ],
+      "env": {
+        "PROXMOX_HOST": "${PROXMOX_HOST}",
+        "PROXMOX_USER": "${PROXMOX_USER}",
+        "PROXMOX_TOKEN_NAME": "${PROXMOX_TOKEN_NAME}",
+        "PROXMOX_TOKEN_VALUE": "${PROXMOX_TOKEN_VALUE}",
+        "PROXMOX_PORT": "${PROXMOX_PORT}",
+        "PROXMOX_VERIFY_SSL": "${PROXMOX_VERIFY_SSL}",
+        "PROXMOX_READ_ONLY": "true",
+        "PROXMOX_NO_DESTRUCTIVE": "${PROXMOX_NO_DESTRUCTIVE}",
+        "PROXMOX_PROTECTED_VMIDS": "${PROXMOX_PROTECTED_VMIDS}",
+        "PROXMOX_TOOLSETS": "${PROXMOX_TOOLSETS}",
+        "PROXMOX_WAIT_TIMEOUT": "${PROXMOX_WAIT_TIMEOUT}"
+      }
+    }
+  }
+}

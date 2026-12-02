@@ -292,6 +292,45 @@ claude mcp add proxmox \
 Add `-e PROXMOX_TOOLSETS=nodes,qemu,lxc,storage` to keep the tool list small. For a server you run over HTTP, see [Run it over HTTP](#http).
 </details>
 
+<details>
+<summary><b>Hermes</b></summary>
+
+A portable plugin ships in [`integrations/hermes/`](integrations/hermes), so Hermes installs the
+server and its safe defaults in one step:
+
+```bash
+hermes plugins install ry-ops/proxmox-mcp-server/integrations/hermes
+hermes plugins enable proxmox          # portable packages install disabled
+```
+
+It runs the pinned image over stdio and forwards the credentials from your shell or Hermes profile
+`.env` — nothing secret lives in the package:
+
+```bash
+export PROXMOX_HOST="192.168.1.100"
+export PROXMOX_USER="root@pam"
+export PROXMOX_TOKEN_NAME="automation"
+export PROXMOX_TOKEN_VALUE="your-token-value-here"
+```
+
+It starts read-only (`PROXMOX_READ_ONLY=true`), asks before every write-capable call, and takes
+`PROXMOX_TOOLSETS=nodes,qemu,lxc,storage` like the other clients. To run it from a clone instead, or
+to enable writes, put your own entry in `~/.hermes/config.yaml` — a `config.yaml` server with the
+same name replaces the plugin's entry:
+
+```yaml
+mcp_servers:
+  proxmox:
+    command: uv
+    args: ["--directory", "/absolute/path/to/proxmox-mcp-server", "run", "proxmox-mcp-server"]
+    env:
+      PROXMOX_HOST: "192.168.1.100"
+      PROXMOX_USER: "root@pam"
+      PROXMOX_TOKEN_NAME: "automation"
+      PROXMOX_TOKEN_VALUE: "${PROXMOX_TOKEN_VALUE}"
+```
+</details>
+
 **4. Restart your client completely** (quit it, don't just close the window), and ask it to list your VMs. More detail in [QUICKSTART.md](QUICKSTART.md) and [SETUP.md](SETUP.md).
 
 <a id="clusters"></a>

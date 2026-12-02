@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "proxmox",
+  "version": "2.18.1",
+  "description": "Proxmox VE and Datacenter Manager over MCP: 371 tools for VMs, containers, storage, clusters, HA and SDN, read-only by default.",
+  "author": {
+    "name": "Owen",
+    "url": "https://github.com/THEROCKSSS"
+  },
+  "homepage": "https://github.com/ry-ops/proxmox-mcp-server",
+  "repository": "https://github.com/ry-ops/proxmox-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "proxmox",
+    "proxmox-ve",
+    "mcp",
+    "virtualization",
+    "homelab"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "proxmox": {
+          "trust": "untrusted",
+          "timeout": 960
+        }
+      }
+    }
+  }
+}
