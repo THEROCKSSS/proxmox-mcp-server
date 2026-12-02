@@ -98,3 +98,16 @@ mcp_servers:
 - Docker, or Podman with the `docker` compatibility shim, and network access to `ghcr.io`.
 - Hermes Agent with portable plugin support. Validated with Hermes Agent v0.23.5
   (`hermes plugins validate integrations/hermes`, `hermes plugins doctor integrations/hermes`).
+
+### Running Docker or Podman somewhere other than the default socket
+
+Hermes gives an MCP server a filtered environment, so the package forwards two optional variables to
+the `docker` client when you set them: `DOCKER_HOST` and `DOCKER_CONTEXT`. With Podman on Windows,
+for example:
+
+```bash
+export DOCKER_HOST="npipe:////./pipe/podman-machine-default"
+```
+
+Without either variable, `docker` uses its own default context — Docker Desktop on macOS/Windows,
+`/var/run/docker.sock` on Linux.
